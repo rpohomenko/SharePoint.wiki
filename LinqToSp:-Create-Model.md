@@ -13,9 +13,9 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 [Choice](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/ChoiceAttribute.cs) attribute provides to convert a Choice field's value to Enum object.
 ## Classes
 ###  `SpEntitySet<TEntity>`
-[SpEntitySet<TEntity>](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntitySet.cs) class provides querying over the list; adding, editing, or deleting list items.
+[`SpEntitySet<TEntity>`](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntitySet.cs) class provides querying over the list; adding, editing, or deleting list items.
 ###  `SpEntityLookup<TEntity>`
-[SpEntityLookup<TEntity>](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntityLookup.cs) class provides to map Lookup field's value to Entity object.
+[`SpEntityLookup<TEntity>`](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntityLookup.cs) class provides to map Lookup field's value to Entity object.
 ***
 ### Examples
     [List(Title = "Departments", Url = "Lists/Departments")]
