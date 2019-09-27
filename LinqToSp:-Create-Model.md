@@ -1,6 +1,6 @@
 # Create the model
 Define a context class and entity classes that make up the model.
-Context class must be inherited from from [ISpEntryDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/ISpEntryDataContext.cs) interface or [SpDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpDataContext.cs) class.
+Context class must be inherited from [ISpEntryDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/ISpEntryDataContext.cs) interface or [SpDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpDataContext.cs) class.
 Entity class must be inherited from [IListItemEntity](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/IListItemEntity.cs) interface or [ListItemEntity](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/ListItemEntity.cs) class.
 
 ***
