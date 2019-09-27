@@ -11,6 +11,9 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 [Field](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/FieldAttribute.cs) attribute defines internal name and type of SharePoint field. There are inherited attributes depending on the type of field: [LookupField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/LookupFieldAttribute.cs), [DependentLookupField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/DependentLookupFieldAttribute.cs),  [CalculatedField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/CalculatedFieldAttribute.cs).
 ### Choice
 [Choice](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/ChoiceAttribute.cs) attribute provides to convert a Choice fields's value to Enum object.
+## Classes
+###  `SpEntitySet<TEntity>`
+[SpEntitySet<TEntity>](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntitySet.cs) class enables querying over the list adding, recycling, editing, or deleting list items.
 ***
 ### Examples
     [List(Title = "Departments", Url = "Lists/Departments")]
