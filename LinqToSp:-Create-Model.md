@@ -44,7 +44,7 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
             Manager = new SpEntityLookup<Employee>();
             Department = new SpEntityLookup<Department>();
             string query = new SpEntitySet<Employee>()
-                     .Where(employee => employee.Position == EmployeePosition.Manager).Caml(true, true);
+              .Where(employee => employee.Position == EmployeePosition.Manager).Caml(true, true);
             Managers = new SpEntitySet<Employee>(query);
         }
 
