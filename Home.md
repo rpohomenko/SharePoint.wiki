@@ -1,1 +1,3 @@
-Welcome to the SharePoint wiki!
+
+# Tutorials
+[Linq To SharePoint Framework](https://github.com/rpohomenko/SharePoint/wiki/LinqToSp)
