@@ -3,6 +3,10 @@ Define a context class and entity classes that make up the model.
 Context class must be inherited from [ISpEntryDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/ISpEntryDataContext.cs) interface or [SpDataContext](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpDataContext.cs) class.
 Entity class must be inherited from [IListItemEntity](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/IListItemEntity.cs) interface or [ListItemEntity](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/ListItemEntity.cs) class.
 
+## Attributes
+Used as metadata to map CSOM objects to Entities.
+### Field
+[Field](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/FieldAttribute.cs) attribute defines internal name and type of SharePoint field.
 ***
 ### Examples
     [List(Title = "Departments", Url = "Lists/Departments")]
