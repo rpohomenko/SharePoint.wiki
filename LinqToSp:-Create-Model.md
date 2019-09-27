@@ -28,7 +28,7 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
                 if (_employees.SpQueryArgs != null && _employees.SpQueryArgs.Query == null)
                 {
                     _employees.SpQueryArgs.Query = new SpEntitySet<Employee>()
-                                 .Where(employee => employee.DepartmentId == this.Id).Caml(true, true);
+                       .Where(employee => employee.DepartmentId == this.Id).Caml(true, true);
                 }
                 return _employees;
             }
@@ -43,7 +43,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
         {
             Manager = new SpEntityLookup<Employee>();
             Department = new SpEntityLookup<Department>();
-            string query = new SpEntitySet<Employee>().Where(employee => employee.Position == EmployeePosition.Manager).Caml(true, true);
+            string query = new SpEntitySet<Employee>()
+                     .Where(employee => employee.Position == EmployeePosition.Manager).Caml(true, true);
             Managers = new SpEntitySet<Employee>(query);
         }
 
@@ -60,7 +61,9 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
             set => base.Title = value;
         }
 
-        [CalculatedField(Name = "FullName", Title = "Full Name", Order = 0, Formula = "=CONCATENATE([FirstName], \" \", [LastName])", FieldRefs = new[] { "FirstName", "LastName" })]
+        [CalculatedField(Name = "FullName", Title = "Full Name", Order = 0,
+                         Formula = "=CONCATENATE([FirstName], \" \", [LastName])",
+                         FieldRefs = new[] { "FirstName", "LastName" })]
         public string FullName
         {
             get;
