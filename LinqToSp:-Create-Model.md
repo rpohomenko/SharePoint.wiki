@@ -1,1 +1,2 @@
 # Create the model
+Define a context class and entity classes that make up the model. Entity class is inherited from [IListItemEntity](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/IListItemEntity.cs) interface.
