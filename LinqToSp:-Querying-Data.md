@@ -5,7 +5,7 @@ Linq To SharePoint Framework uses Language Integrated Query (LINQ) to query data
 `var departments = spContext.List<Department>().Where(department => department.Title.StartsWith("W"));`
 
 `Console.WriteLine(departments.Caml(false, true));`
-### Output
+#### Output
 `<Query>
   <Where>
     <BeginsWith>
