@@ -21,6 +21,7 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 ***
 ### Examples
     [List(Title = "Departments", Url = "Lists/Departments")]
+    [ContentType(Name = "Department", Id = "0x01004BF822E9207E43869D826290F33C909C")]
     public class Department : ListItemEntity
     {
         private readonly SpEntitySet<Employee> _employees;
@@ -28,6 +29,19 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
         public Department()
         {
             _employees = new SpEntitySet<Employee>();
+        }
+
+        public override string ContentTypeId
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(base.ContentTypeId))
+                {
+                    base.ContentTypeId = "0x01004BF822E9207E43869D826290F33C909C";
+                }
+                return base.ContentTypeId;
+            }
+            set => base.ContentTypeId = value;
         }
 
         public ISpEntitySet<Employee> Employees
@@ -46,6 +60,7 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 
 
     [List(Title = "Employees", Url = "Lists/Employees")]
+    [ContentType(Id = "0x0100E565C775F9444F2A854437781B8D2749", Name = "Employee", ParentId = "0x01")]
     public class Employee : ListItemEntity
     {
         public Employee()
@@ -55,6 +70,19 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
             string query = new SpEntitySet<Employee>()
               .Where(employee => employee.Position == EmployeePosition.Manager).Caml(true, true);
             Managers = new SpEntitySet<Employee>(query);
+        }
+
+        public override string ContentTypeId
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(base.ContentTypeId))
+                {
+                    base.ContentTypeId = "0x0100E565C775F9444F2A854437781B8D2749";
+                }
+                return base.ContentTypeId;
+            }
+            set => base.ContentTypeId = value;
         }
 
         public override string Title
