@@ -25,7 +25,8 @@ Use the `SpEntityEntry<TEntity, TContext>.Update()` method to add or update inst
 
             spContext.SaveChanges();
 
-            entry = spContext.List<Employee>().Where(item => item.FirstName == "John").GetEntries().First();     
+            entry = spContext.List<Employee>().Where(item => item.FirstName == "John")
+                    .GetEntries().First();     
             entry.Delete();
 
             spContext.SaveChanges();
