@@ -7,6 +7,8 @@ Entity class must be inherited from [IListItemEntity](https://github.com/rpohome
 Used as metadata to map CSOM objects to Entities, Data Querying and List Provisioning.
 ### List
 [List](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/ListAttribute.cs) attribute contains SharePoint list metadata such as Title, site-relative Url and Template Type.
+### List
+[ContentType](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/ContentTypeAttribute.cs) attribute contains SharePoint content type metadata such as Id, Name and Parent Id (used for provisioning).
 ### Field
 [Field](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/FieldAttribute.cs) attribute defines Internal Name and Type of SharePoint field. There are inherited attributes depending on the type of field: [LookupField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/LookupFieldAttribute.cs), [DependentLookupField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/DependentLookupFieldAttribute.cs),  [CalculatedField](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/Attributes/CalculatedFieldAttribute.cs).
 ### Choice
