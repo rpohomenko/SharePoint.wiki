@@ -90,13 +90,18 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
         {
             get
             {
-                if (string.IsNullOrEmpty(base.Title))
+                if (string.IsNullOrWhiteSpace(base.Title))
                 {
-                    base.Title = string.Join(" ", new[] { FirstName, LastName });
+                    base.Title = string.IsNullOrWhiteSpace(FirstName)
+                                 ? LastName
+                                 : string.Join(" ", new[] { FirstName, LastName }).Trim();
                 }
                 return base.Title;
             }
-            set => base.Title = value;
+            set
+            {
+                base.Title = value;
+            }
         }
 
         [CalculatedField(Name = "FullName", Title = "Full Name", Order = 0,
