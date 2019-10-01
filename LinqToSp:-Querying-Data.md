@@ -1,7 +1,7 @@
 # Querying Data
 Linq To SharePoint Framework uses Language Integrated Query (LINQ) to query data from the database.
 ***
-## Examples
+###  Examples
 `var departments = spContext.List<Department>().Where(department => department.Title.StartsWith("W"));`
 
 `Console.WriteLine(departments.Caml(false, true));`
