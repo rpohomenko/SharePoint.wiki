@@ -133,8 +133,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
         [LookupField(Name = "Department", Result = LookupItemResult.Id)]
         public int DepartmentId
         {
-            get;
-            set;
+            get { return Department.EntityId; }
+            set { Department.EntityId = value; }
         }
     }
 
