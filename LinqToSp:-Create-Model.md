@@ -60,7 +60,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 
 
     [List(Title = "Employees", Url = "Lists/Employees")]
-    [ContentType(Id = "0x0100E565C775F9444F2A854437781B8D2749", Name = "Employee", ParentId = "0x01")]
+    [ContentType(Name = "Employee",
+                 Id = "0x0100E565C775F9444F2A854437781B8D2749", ParentId = "0x01")]
     public class Employee : ListItemEntity
     {
         public Employee()
