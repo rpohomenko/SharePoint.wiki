@@ -1,10 +1,19 @@
 # Saving Data
-Use the `IQueryable<TEntity>.AddOrUpdate` method to add or update instances of your entity classes. The data will be saved when you call SaveChanges.
+Use the `IQueryable<TEntity>.AddOrUpdate()` method to add or update instances of your entity classes. The data will be saved when you call SaveChanges().
 ## Example
-          spContext.List<Employee>().AddOrUpdate(new Employee()
+           spContext.List<Employee>().AddOrUpdate(new Employee()
             {
                 FirstName = "Will",
                 LastName = "Smith",
             });
+
+            spContext.SaveChanges();
+
+Use the `SpEntityEntry<TEntity, TContext>.Update()` method to add or update instances of your entity classes. The data will be saved when you call SaveChanges().
+## Example
+            var entry = spContext.List<Employee>().NewEntry();
+            entry.Entity.FirstName = "Will";
+            entry.Entity.LastName = "Smith";
+            entry.Update();
 
             spContext.SaveChanges();
