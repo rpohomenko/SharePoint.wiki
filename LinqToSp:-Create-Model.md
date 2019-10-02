@@ -87,89 +87,88 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 
         public override string Title
         {
-            get
+          get
+          {
+            if (string.IsNullOrWhiteSpace(base.Title))
             {
-                if (string.IsNullOrWhiteSpace(base.Title))
-                {
-                    base.Title = string.IsNullOrWhiteSpace(FirstName)
-                                 ? LastName
-                                 : string.Join(" ", new[] { FirstName, LastName }).Trim();
-                }
-                return base.Title;
+              base.Title = string.IsNullOrWhiteSpace(FirstName) ? LastName : 
+                           string.Join(" ", new[] { FirstName, LastName }).Trim();
             }
-            set
-            {
-                base.Title = value;
-            }
+            return base.Title;
+          }
+          set
+          {
+            base.Title = value;
+          }
         }
 
-        [CalculatedField(Name = "FullName", Title = "Full Name", Order = 0,
-                         Formula = "=CONCATENATE([FirstName], \" \", [LastName])",
-                         FieldRefs = new[] { "FirstName", "LastName" })]
+        [CalculatedField(Name = "Emp_FullName", Title = "Full Name", Order = 0,
+                         Group = "Custom Columns", Formula = "=CONCATENATE([Emp_FirstName], \" \", [Emp_LastName])", 
+                         FieldRefs = new[] { "Emp_FirstName", "Emp_LastName" })]
         public string FullName
         {
-            get;
-            set;
+          get;
+          internal set;
         }
 
-        [Field(Name = "FirstName", Title = "First Name", Order = 1, DataType = FieldType.Text)]
+        [Field(Name = "Emp_FirstName", Title = "First Name", Order = 1, Group = "Custom Columns", DataType = FieldType.Text)]
         public string FirstName
         {
-            get;
-            set;
+          get;
+          set;
         }
 
-        [Field(Name = "LastName", Title = "Last Name", Order = 2, DataType = FieldType.Text)]
+        [Field(Name = "Emp_LastName", Title = "Last Name", Order = 2, Group = "Custom Columns", DataType = FieldType.Text)]
         public string LastName
         {
-            get;
-            set;
+          get;
+          set;
         }
 
-        [Field(Name = "Position", Title = "Position", Order = 3, DataType = FieldType.Choice)]
+        [Field(Name = "Emp_Position", Title = "Position", Order = 3, Group = "Custom Columns", DataType = FieldType.Choice)]
         public EmployeePosition Position
         {
-            get;
-            set;
+          get;
+          set;
         }
 
-        [Field(Name = "Phone", DataType = FieldType.Text, Order = 4)]
+        [Field(Name = "Emp_Phone", Title = "Phone", DataType = FieldType.Text, Order = 4, Group = "Custom Columns")]
         public string Phone
         {
-            get;
-            set;
+          get;
+          set;
         }
 
-        [Field(Name = "Email", DataType = FieldType.Text, Order = 5)]
+        [Field(Name = "Emp_Email", Title = "Email", DataType = FieldType.Text, Order = 5, Group = "Custom Columns")]
         public string Email
         {
-            get;
-            set;
+          get;
+          set;
         }
 
-        [Field(Name = "Manager", Title = "Manager", DataType = FieldType.Lookup, Order = 6)]
+        [Field(Name = "Emp_Manager", Title = "Manager", DataType = FieldType.Lookup, Order = 6, Overwrite = true)]
         public ISpEntityLookup<Employee> Manager
         {
-            get;
+          get;
 
         }
 
         public ISpEntitySet<Employee> Managers
         {
-            get;
+          get;
         }
 
-        [Field(Name = "Department", Title = "Department", DataType = FieldType.Lookup, Order = 7)]
+        [Field(Name = "Emp_Department", Title = "Department", DataType = FieldType.Lookup, Order = 7, Overwrite = true)]
         public ISpEntityLookup<Department> Department
         {
-            get;
+          get;
         }
 
-        [LookupField(Name = "Department", Result = LookupItemResult.Id)]
+        [LookupField(Name = "Emp_Department", Result = LookupItemResult.Id)]
         public int DepartmentId
         {
-            get { return Department.EntityId; }
-            set { Department.EntityId = value; }
+          get { return Department.EntityId; }
+          set { Department.EntityId = value; }
         }
     }
 
