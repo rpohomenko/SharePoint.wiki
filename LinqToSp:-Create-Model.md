@@ -103,7 +103,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
         }
 
         [CalculatedField(Name = "Emp_FullName", Title = "Full Name", Order = 0,
-                         Group = "Custom Columns", Formula = "=CONCATENATE([Emp_FirstName], \" \", [Emp_LastName])", 
+                         Group = "Custom Columns",
+                         Formula = "=CONCATENATE([Emp_FirstName], \" \", [Emp_LastName])", 
                          FieldRefs = new[] { "Emp_FirstName", "Emp_LastName" })]
         public string FullName
         {
