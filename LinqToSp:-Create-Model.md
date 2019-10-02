@@ -19,9 +19,9 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 ###  `SpEntityLookup<TEntity>`
 [`SpEntityLookup<TEntity>`](https://github.com/rpohomenko/SharePoint/blob/master/LinqToSP/LinqToSP/SpEntityLookup.cs) class provides to map Lookup field's value to Entity object.
 ***
-### Examples
-    [List(Title = "Departments", Url = "Lists/Departments")]
+### Examples    
     [ContentType(Name = "Department", Id = "0x01004BF822E9207E43869D826290F33C909C", Group = "Custom Content Types")]
+    [List(Title = "Departments", Url = "Lists/Departments")]
     public class Department : ListItemEntity
     {
         private readonly SpEntitySet<Employee> _employees;
