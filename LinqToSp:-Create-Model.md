@@ -165,8 +165,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
           get;
         }
 
-        [Field(Name = "Emp_Department", Title = "Department", DataType = FieldType.Lookup, Order = 7,
-               Overwrite = true)]
+        [Field(Name = "Emp_Department", Title = "Department", DataType = FieldType.Lookup,
+               Order = 7, Overwrite = true)]
         public ISpEntityLookup<Department> Department
         {
           get;
