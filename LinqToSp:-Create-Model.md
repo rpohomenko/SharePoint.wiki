@@ -112,21 +112,24 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
           internal set;
         }
 
-        [Field(Name = "Emp_FirstName", Title = "First Name", Order = 1, Group = "Custom Columns", DataType = FieldType.Text)]
+        [Field(Name = "Emp_FirstName", Title = "First Name", Order = 1, Group = "Custom Columns",
+               DataType = FieldType.Text)]
         public string FirstName
         {
           get;
           set;
         }
 
-        [Field(Name = "Emp_LastName", Title = "Last Name", Order = 2, Group = "Custom Columns", DataType = FieldType.Text)]
+        [Field(Name = "Emp_LastName", Title = "Last Name", Order = 2, Group = "Custom Columns",
+               DataType = FieldType.Text)]
         public string LastName
         {
           get;
           set;
         }
 
-        [Field(Name = "Emp_Position", Title = "Position", Order = 3, Group = "Custom Columns", DataType = FieldType.Choice)]
+        [Field(Name = "Emp_Position", Title = "Position", Order = 3, Group = "Custom Columns",
+               DataType = FieldType.Choice)]
         public EmployeePosition Position
         {
           get;
