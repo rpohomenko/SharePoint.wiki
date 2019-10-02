@@ -21,7 +21,7 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
 ***
 ### Examples
     [List(Title = "Departments", Url = "Lists/Departments")]
-    [ContentType(Name = "Department", Id = "0x01004BF822E9207E43869D826290F33C909C")]
+    [ContentType(Name = "Department", Id = "0x01004BF822E9207E43869D826290F33C909C", Group = "Custom Content Types")]
     public class Department : ListItemEntity
     {
         private readonly SpEntitySet<Employee> _employees;
