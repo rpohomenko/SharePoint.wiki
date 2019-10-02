@@ -136,21 +136,24 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
           set;
         }
 
-        [Field(Name = "Emp_Phone", Title = "Phone", DataType = FieldType.Text, Order = 4, Group = "Custom Columns")]
+        [Field(Name = "Emp_Phone", Title = "Phone", DataType = FieldType.Text, Order = 4,
+               Group = "Custom Columns")]
         public string Phone
         {
           get;
           set;
         }
 
-        [Field(Name = "Emp_Email", Title = "Email", DataType = FieldType.Text, Order = 5, Group = "Custom Columns")]
+        [Field(Name = "Emp_Email", Title = "Email", DataType = FieldType.Text, Order = 5,
+               Group = "Custom Columns")]
         public string Email
         {
           get;
           set;
         }
 
-        [Field(Name = "Emp_Manager", Title = "Manager", DataType = FieldType.Lookup, Order = 6, Overwrite = true)]
+        [Field(Name = "Emp_Manager", Title = "Manager", DataType = FieldType.Lookup, Order = 6,
+               Overwrite = true)]
         public ISpEntityLookup<Employee> Manager
         {
           get;
@@ -162,7 +165,8 @@ Used as metadata to map CSOM objects to Entities, Data Querying and List Provisi
           get;
         }
 
-        [Field(Name = "Emp_Department", Title = "Department", DataType = FieldType.Lookup, Order = 7, Overwrite = true)]
+        [Field(Name = "Emp_Department", Title = "Department", DataType = FieldType.Lookup, Order = 7,
+               Overwrite = true)]
         public ISpEntityLookup<Department> Department
         {
           get;
