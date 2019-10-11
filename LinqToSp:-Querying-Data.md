@@ -16,6 +16,8 @@ Linq To SharePoint Framework uses Language Integrated Query (LINQ) to query data
   <OrderBy />
 </Query>`
 
+***
+
 `var items = spContext.List<Email>("Emails").Where(i => (i.Title.Contains("Test") || i.Title.StartsWith("Test")) &&
                         (i.Includes(x => x.Account, 1, 2)) &&
                         (i.LookupIdIncludes(x => x.Contact, 1)) &&
