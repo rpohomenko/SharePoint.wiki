@@ -23,6 +23,5 @@ Linq To SharePoint Framework uses Language Integrated Query (LINQ) to query data
                         (i.Account == null && i.Contact != null) &&
                          i.IsMembership(x => x.AssignedTo, MembershipType.AllUsers)).Include(i => i.Id, i=> i.Title).GroupBy<Email>(i => i.Title).OrderBy(i => i.Id)`
 
-`var events = spContext.List<Event>("Calendar")
-                        .Where(e => e.StartTime < DateTime.Today.AddMonths(-1) &&
+`var events = spContext.List<Event>("Calendar").Where(e => e.StartTime < DateTime.Today.AddMonths(-1) &&
                                     e.DateRangesOverlap(x => x.StartTime, x => x.EndTime, x => x.RecurrenceId, CamlValue.Month));`
